@@ -1,0 +1,17 @@
+AETERNA SOVEREIGN LICENSE — CC BY-NC-ND 4.0 + PSRL v2.0
+
+Copyright (c) 2026 Dimitar Stavrev Prodromov (ORCID: 0009-0004-8070-1348)
+All rights reserved.
+
+This repository, including all 3D book covers, depth/normal/AO relief maps,
+sculpting engine code, and Rust server sources, is licensed under:
+1. Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+   (CC BY-NC-ND 4.0): https://creativecommons.org/licenses/by-nc-nd/4.0/
+2. AETERNA Perpetual Sovereign Research License (PSRL v2.0):
+   - Non-commercial inspection, academic citation, and personal interactive
+     viewing are permitted with full attribution to Dimitar Stavrev Prodromov.
+   - Commercial redistribution, derivative SaaS packaging, or automated dataset
+     scraping/training without written authorization from the Author is prohibited.
+
+Third-party vendored library:
+- Three.js (MIT License) located in `vendor/` (Copyright © 2010-2026 three.js authors).

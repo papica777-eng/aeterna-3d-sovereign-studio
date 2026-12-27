@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETERNA 3D SOVEREIGN STUDIO PRO v4.0 · Relief Sculpt &amp; PBR Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090f'/%3E%3Cpolygon points='16,3 29,27 3,27' fill='none' stroke='%23f5c451' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio/studio.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-shell" id="studio-shell">
+    <!-- FULL-BLEED 3D VIEWPORT (ZERO PARTICLES) -->
+    <div id="viewport-wrap">
+      <canvas id="gl-canvas"></canvas>
+    </div>
+
+    <!-- TOP WORKBENCH BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="tb-link" href="./hub.html" data-i18n="backHub">← ХЪБ</a>
+        <div class="brand-mark">
+          <div class="brand-icon">A</div>
+          <div class="brand-text">
+            <span class="brand-name" data-i18n="brandTitle">AETERNA 3D STUDIO PRO</span>
+            <span class="brand-ver" data-i18n="brandVer">v4.0 · БЕЗ ЧАСТИЦИ</span>
+          </div>
+        </div>
+        <select id="book-select" class="book-select" aria-label="Book Pack Selector"></select>
+        <button id="btn-upload-img" class="tb-btn gold" type="button" data-i18n="uploadImg">КАЧИ ИЗОБРАЖЕНИЕ</button>
+        <input id="custom-image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+
+      <div class="topbar-center">
+        <div class="seg-switch" role="group" aria-label="Interaction Mode">
+          <button id="btn-mode-orbit" class="seg-btn active" type="button" data-i18n="modeOrbit">ОРБИТА (V)</button>
+          <button id="btn-mode-sculpt" class="seg-btn" type="button" data-i18n="modeSculpt">СКУЛПТ (B)</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="seg-switch" role="group" aria-label="Language">
+          <button id="btn-lang-bg" class="seg-btn active" type="button">BG</button>
+          <button id="btn-lang-en" class="seg-btn" type="button">EN</button>
+        </div>
+        <button id="btn-hud-toggle" class="tb-btn" type="button" data-i18n="hideHud">СКРИЙ HUD (H)</button>
+      </div>
+    </header>
+
+    <button id="hud-restore-pill" type="button" data-i18n="showHud">ПОКАЖИ HUD (H)</button>
+
+    <!-- LEFT DOCK: SCULPTING BRUSHES & GEOMETRY / BOOK FORM -->
+    <aside class="dock dock-left">
+      <section class="panel-sec">
+        <div class="sec-head gold" data-i18n="secSculpt">3D СКУЛПТИРАНЕ (ЧЕТКИ)</div>
+        <div class="brush-grid">
+          <button class="brush-btn active" data-brush="raise" type="button"><span class="b-ico">▲</span><span data-i18n="brushRaise">ИЗДАЙ</span></button>
+          <button class="brush-btn" data-brush="carve" type="button"><span class="b-ico">▼</span><span data-i18n="brushCarve">ВДЛЪБНИ</span></button>
+          <button class="brush-btn" data-brush="smooth" type="button"><span class="b-ico">≈</span><span data-i18n="brushSmooth">ГЛАДКО</span></button>
+          <button class="brush-btn" data-brush="sharpen" type="button"><span class="b-ico">◆</span><span data-i18n="brushSharpen">ИЗОСТРИ</span></button>
+          <button class="brush-btn" data-brush="flatten" type="button"><span class="b-ico">▬</span><span data-i18n="brushFlatten">ИЗРАВНИ</span></button>
+          <button class="brush-btn" data-brush="inflate" type="button"><span class="b-ico">●</span><span data-i18n="brushInflate">НАДУЙ</span></button>
+          <button class="brush-btn full-span" data-brush="restore" type="button"><span class="b-ico">↺</span><span data-i18n="brushRestore">ВЪЗСТАНОВИ M37</span></button>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblRadius">Радиус</span><span class="ctrl-val" id="sl-brush-radius-val">0.11</span></div>
+          <input id="sl-brush-radius" class="gold-slider" type="range" min="0.03" max="0.32" step="0.01" value="0.11">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblStrength">Сила</span><span class="ctrl-val" id="sl-brush-strength-val">0.42</span></div>
+          <input id="sl-brush-strength" class="gold-slider" type="range" min="0.05" max="1.00" step="0.01" value="0.42">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblHardness">Твърдост</span><span class="ctrl-val" id="sl-brush-hardness-val">0.55</span></div>
+          <input id="sl-brush-hardness" class="gold-slider" type="range" min="0.05" max="0.95" step="0.01" value="0.55">
+        </div>
+
+        <label class="check-row">
+          <span data-i18n="lblMirrorX">Огледална симетрия X</span>
+          <input id="chk-mirror-x" type="checkbox">
+        </label>
+
+        <div class="btn-grid-2">
+          <button id="btn-undo" class="act-btn" type="button" data-i18n="btnUndo">Назад (Ctrl+Z)</button>
+          <button id="btn-redo" class="act-btn" type="button" data-i18n="btnRedo">Напред (Ctrl+Y)</button>
+        </div>
+        <button id="btn-edge-smooth" class="act-btn full" type="button" data-i18n="btnEdgeSmooth">Заглади (Edge-Preserving)</button>
+        <button id="btn-reset-sculpt" class="act-btn full" type="button" data-i18n="btnResetSculpt">Нулирай скулпта</button>
+        <div class="micro-hint" data-i18n="sculptTip">Задръж Alt за временна орбита · [ ] размер на четката</div>
+      </section>
+
+      <section class="panel-sec">
+        <div class="sec-head" data-i18n="secGeometry">ГЕОМЕТРИЯ И ФОРМА</div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblForm">Тип 3D Обект</span></div>
+          <select id="sel-form" class="studio-select">
+            <option value="hardcover" data-i18n="formHardcover">3D Твърди корици</option>
+            <option value="plate" data-i18n="formPlate">Барелефна плоча</option>
+            <option value="curve" data-i18n="formCurve">Кино извивка</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblSubdiv">Плътност на мрежата</span></div>
+          <select id="sel-subdiv" class="studio-select">
+            <option value="low">128 × 168 (Fast · 42K tris)</option>
+            <option value="med" selected>200 × 260 (Pro · 103K tris)</option>
+            <option value="high">280 × 364 (Ultra · 203K tris)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblReliefDepth">Дълбочина на релефа</span><span class="ctrl-val" id="sl-relief-depth-val">0.17</span></div>
+          <input id="sl-relief-depth" type="range" min="0.00" max="0.65" step="0.01" value="0.17">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblDepthContrast">Контраст (Гама)</span><span class="ctrl-val" id="sl-depth-contrast-val">1.08</span></div>
+          <input id="sl-depth-contrast" type="range" min="0.35" max="2.40" step="0.02" value="1.08">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblDepthFloor">Под на дълбочината</span><span class="ctrl-val" id="sl-depth-floor-val">0.02</span></div>
+          <input id="sl-depth-floor" type="range" min="0.00" max="0.60" step="0.01" value="0.02">
+        </div>
+
+        <label class="check-row">
+          <span data-i18n="lblInvertRelief">Инвертирай (Emboss/Deboss)</span>
+          <input id="chk-invert-relief" type="checkbox">
+        </label>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblBookThickness">Дебелина на книгата</span><span class="ctrl-val" id="sl-book-thick-val">0.34</span></div>
+          <input id="sl-book-thick" type="range" min="0.14" max="0.68" step="0.01" value="0.34">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblNormalScale">Сила на Normal Map</span><span class="ctrl-val" id="sl-normal-scale-val">1.35</span></div>
+          <input id="sl-normal-scale" type="range" min="0.00" max="3.50" step="0.05" value="1.35">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblAoIntensity">Интензитет на AO</span><span class="ctrl-val" id="sl-ao-int-val">0.55</span></div>
+          <input id="sl-ao-int" type="range" min="0.00" max="1.00" step="0.02" value="0.55">
+        </div>
+      </section>
+
+      <section class="panel-sec">
+        <div class="sec-head gold">
+          <span data-i18n="secNative">НАТИВЕН GPU АРСЕНАЛ</span>
+        </div>
+        <div id="native-badge" class="native-badge standalone">CHECKING...</div>
+
+        <div id="native-online-controls" hidden>
+          <div id="native-tools-pills" class="tool-chips"></div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-label"><span data-i18n="lblReelScene">M82 CUDA 3D Сцена</span></div>
+            <select id="sel-reel-scene" class="studio-select">
+              <option value="book-hero">book-hero · 3D Hardcover Hero</option>
+              <option value="book-spread">book-spread · 0°→146° Open Spread</option>
+              <option value="book-dna">book-dna · DNA Double Helix</option>
+              <option value="book-trailer">book-trailer · Cinema Trailer</option>
+              <option value="infinity-solo">infinity-solo · Organic Infinity</option>
+              <option value="book-infinity">book-infinity · Book + Infinity</option>
+              <option value="cover-orbit">cover-orbit · 360° Cover Orbit</option>
+              <option value="tumor-hand">tumor-hand · Organic Relief</option>
+              <option value="chaos-gif">chaos-gif · Chaos Loop</option>
+            </select>
+          </div>
+
+          <div class="btn-grid-2" style="margin-top:4px;">
+            <select id="sel-reel-preset" class="studio-select" aria-label="Reel Preset">
+              <option value="reels">1080×1920 Reels</option>
+              <option value="4k-vertical">4K Vertical</option>
+              <option value="4k-cinema">4K Cinema</option>
+            </select>
+            <select id="sel-reel-sec" class="studio-select" aria-label="Duration">
+              <option value="6">6 sec</option>
+              <option value="8" selected>8 sec</option>
+              <option value="12">12 sec</option>
+            </select>
+          </div>
+          <button id="btn-run-reel" class="act-btn gold-cta full" type="button" data-i18n="btnRunReel">Рендър RTX 4050 CUDA (.mp4)</button>
+
+          <div class="ctrl-row" style="margin-top:8px;">
+            <div class="ctrl-label"><span data-i18n="lblLogoText">3D Органично лого (CUDA)</span></div>
+            <div class="inline-input">
+              <input id="inp-logo-text" class="studio-input" type="text" value="AETERNA" maxlength="40">
+              <button id="btn-run-logo" class="act-btn primary" type="button">PNG</button>
+            </div>
+          </div>
+
+          <div class="btn-grid-2" style="margin-top:6px;">
+            <select id="sel-native-glb" class="studio-select" aria-label="GLB Variant">
+              <option value="full-hero">GLB: Full Hero</option>
+              <option value="book-only">GLB: Book Only</option>
+              <option value="book-rings">GLB: + Rings</option>
+              <option value="book-dna">GLB: + DNA</option>
+            </select>
+            <button id="btn-run-glb" class="act-btn primary" type="button">M82 .GLB</button>
+          </div>
+          <button id="btn-run-m37" class="act-btn full" type="button" data-i18n="btnRunM37">M37 AVX-512 Нативен преизчислител</button>
+
+          <div id="native-job-box" class="native-job-box" hidden>
+            <div class="native-job-head">
+              <span id="native-job-state" class="native-job-state">IDLE</span>
+              <button id="btn-native-cancel" class="act-btn" type="button" hidden>STOP</button>
+            </div>
+            <pre id="native-job-log" class="native-job-log"></pre>
+            <a id="native-job-link" class="native-job-link" href="#" target="_blank" rel="noopener" hidden></a>
+          </div>
+
+          <div id="native-outputs-list" class="native-outputs-list"></div>
+        </div>
+
+        <div id="native-offline-note" class="native-offline-note" hidden>
+          <div class="micro-hint" data-i18n="nativeOfflineHint">100% WebGL2 скулпт, PBR, 4K PNG, 60 FPS WebM и GLB/OBJ/STL експорт работят директно в браузъра с 0% GPU в покой. За локален RTX 4050 CUDA батч-рендър стартирай Rust демона:</div>
+          <button id="btn-copy-local-cmd" class="act-btn full" type="button" data-i18n="btnCopyLocalCmd">Копирай Rust Daemon команда</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT DOCK: SHADER/PBR, LIGHTING, CAMERA & EXPORTS -->
+    <aside class="dock dock-right">
+      <section class="panel-sec">
+        <div class="sec-head" data-i18n="secViewport">ШЕЙДЪР И МАТЕРИАЛИ (PBR)</div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblShaderMode">Режим на изглед</span></div>
+          <select id="sel-shader-mode" class="studio-select">
+            <option value="pbr" selected data-i18n="modePbr">Финален PBR</option>
+            <option value="clay" data-i18n="modeClay">Глина (ZBrush)</option>
+            <option value="gold" data-i18n="modeGold">Златно фолио</option>
+            <option value="obsidian" data-i18n="modeObsidian">Обсидиан хром</option>
+            <option value="wireframe" data-i18n="modeWire">Мрежа (Wireframe)</option>
+            <option value="depth" data-i18n="modeDepth">Карта дълбочина</option>
+            <option value="normal" data-i18n="modeNormal">Карта нормали</option>
+            <option value="ao" data-i18n="modeAo">Карта AO</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblBackdrop">Студиен фон</span></div>
+          <select id="sel-backdrop" class="studio-select">
+            <option value="obsidian" selected data-i18n="bgObsidian">Обсидиан</option>
+            <option value="black" data-i18n="bgBlack">Чисто черно</option>
+            <option value="gray" data-i18n="bgGray">Неутрално студио</option>
+            <option value="warmgold" data-i18n="bgWarmGold">Топло тъмно злато</option>
+            <option value="alpha" data-i18n="bgAlpha">Прозрачен (Alpha)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblMetalness">Металност</span><span class="ctrl-val" id="sl-metalness-val">0.14</span></div>
+          <input id="sl-metalness" type="range" min="0.00" max="1.00" step="0.01" value="0.14">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblRoughness">Грапавост</span><span class="ctrl-val" id="sl-roughness-val">0.42</span></div>
+          <input id="sl-roughness" type="range" min="0.05" max="1.00" step="0.01" value="0.42">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblClearcoat">Лак (Clearcoat)</span><span class="ctrl-val" id="sl-clearcoat-val">0.28</span></div>
+          <input id="sl-clearcoat" type="range" min="0.00" max="1.00" step="0.01" value="0.28">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblGoldTint">Златен отблясък</span><span class="ctrl-val" id="sl-gold-tint-val">0.18</span></div>
+          <input id="sl-gold-tint" class="gold-slider" type="range" min="0.00" max="1.00" step="0.01" value="0.18">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblExposure">Експозиция (ACES)</span><span class="ctrl-val" id="sl-exposure-val">1.12</span></div>
+          <input id="sl-exposure" type="range" min="0.45" max="2.20" step="0.02" value="1.12">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblEmissive">Осветяване (Lift)</span><span class="ctrl-val" id="sl-emissive-val">0.04</span></div>
+          <input id="sl-emissive" type="range" min="0.00" max="0.45" step="0.01" value="0.04">
+        </div>
+      </section>
+
+      <section class="panel-sec">
+        <div class="sec-head gold" data-i18n="secLighting">3-ТОЧКОВО СТУДИЙНО ОСВЕТЛЕНИЕ</div>
+        <div class="btn-grid-3">
+          <button class="act-btn active" data-light-preset="luxury" type="button" data-i18n="lightLuxury">Лукс</button>
+          <button class="act-btn" data-light-preset="gallery" type="button" data-i18n="lightGallery">Галерия</button>
+          <button class="act-btn" data-light-preset="dramatic" type="button" data-i18n="lightDramatic">Драма</button>
+          <button class="act-btn" data-light-preset="clay" type="button" data-i18n="lightClay">Скулпт</button>
+          <button class="act-btn" data-light-preset="crimson" type="button" data-i18n="lightCrimson">Ноар</button>
+        </div>
+
+        <div class="ctrl-row" style="margin-top:8px;">
+          <div class="ctrl-label"><span data-i18n="lblKeyAzimuth">Ключова: Азимут</span><span class="ctrl-val" id="sl-key-az-val">38°</span></div>
+          <input id="sl-key-az" type="range" min="-180" max="180" step="1" value="38">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblKeyElev">Ключова: Височина</span><span class="ctrl-val" id="sl-key-el-val">34°</span></div>
+          <input id="sl-key-el" type="range" min="-30" max="85" step="1" value="34">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblKeyInt">Ключова: Сила / Цвят</span><span class="ctrl-val" id="sl-key-int-val">2.65</span></div>
+          <div class="inline-color">
+            <input id="sl-key-int" type="range" min="0.0" max="5.0" step="0.05" value="2.65">
+            <input id="col-key" type="color" value="#fff2dc" aria-label="Key Light Color">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblRimInt">Контражур (Rim)</span><span class="ctrl-val" id="sl-rim-int-val">1.95</span></div>
+          <div class="inline-color">
+            <input id="sl-rim-int" type="range" min="0.0" max="4.5" step="0.05" value="1.95">
+            <input id="col-rim" type="color" value="#00d8ff" aria-label="Rim Light Color">
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span data-i18n="lblFillInt">Запълваща (Fill)</span><span class="ctrl-val" id="sl-fill-int-val">0.78</span></div>
+          <input id="sl-fill-int" type="range" min="0.0" max="2.5" step="0.02" value="0.78">
+        </div>
+
+        <label class="check-row">
+          <span data-i18n="chkOrbitLight">Авто-орбита светлина</span>
+          <input id="chk-orbit-light" type="checkbox">
+        </label>
+        <label class="check-row">
+          <span data-i18n="chkTurntable">Авто-въртене книга</span>
+          <input id="chk-turntable" type="checkbox">
+        </label>
+      </section>
+
+      <section class="panel-sec">
+        <div class="sec-head" data-i18n="secCamera">КАМЕРА</div>
+        <div class="btn-grid-3">
+          <button class="act-btn" data-cam="front" type="button" data-i18n="camFront">Фронт (1)</button>
+          <button class="act-btn" data-cam="hero" type="button" data-i18n="camHero">3/4 (2)</button>
+          <button class="act-btn" data-cam="side" type="button" data-i18n="camSide">Профил (3)</button>
+          <button class="act-btn" data-cam="back" type="button" data-i18n="camBack">Гръб (4)</button>
+          <button class="act-btn" data-cam="top" type="button" data-i18n="camTop">Отгоре (5)</button>
+          <button class="act-btn" data-cam="reset" type="button" data-i18n="camReset">Ресет (R)</button>
+        </div>
+      </section>
+
+      <section class="panel-sec">
+        <div class="sec-head gold" data-i18n="secExport">ЕКСПОРТ И ВИДЕО ЗАПИС</div>
+        <button id="btn-exp-glb" class="act-btn gold-cta full" type="button" data-i18n="btnGlb">Експорт .GLB (glTF 2.0)</button>
+        <div class="btn-grid-2">
+          <button id="btn-exp-obj" class="act-btn" type="button" data-i18n="btnObj">Експорт .OBJ</button>
+          <button id="btn-exp-stl" class="act-btn primary" type="button" data-i18n="btnStl">Експорт .STL</button>
+        </div>
+        <div class="btn-grid-2">
+          <button id="btn-exp-depth" class="act-btn" type="button" data-i18n="btnDepthPng">Depth.png</button>
+          <button id="btn-exp-normal" class="act-btn" type="button" data-i18n="btnNormalPng">Normal.png</button>
+        </div>
+        <div class="btn-grid-2">
+          <button id="btn-snap-4k" class="act-btn primary" type="button" data-i18n="btnSnap4k">4K Снимка</button>
+          <button id="btn-snap-1080" class="act-btn" type="button" data-i18n="btnSnap1080">1080p PNG</button>
+        </div>
+        <button id="btn-rec-video" class="act-btn full" type="button" data-i18n="btnRecStart">Запиши 360° Видео (.webm)</button>
+      </section>
+    </aside>
+
+    <!-- BOTTOM STATUS / TELEMETRY BAR -->
+    <footer class="statusbar">
+      <div class="sb-group">
+        <span class="sb-pill" id="sb-state">ЗАРЕЖДАНЕ...</span>
+        <span>MESH: <span class="sb-val" id="sb-mesh">200×260</span></span>
+        <span>STROKE: <span class="sb-val" id="sb-stroke">0.0 ms</span></span>
+        <span>UNDO: <span class="sb-val" id="sb-undo">0/20</span></span>
+      </div>
+      <div class="sb-group">
+        <span>ZERO-PARTICLE · 0% IDLE GPU · ACES FILMIC · WEBGL2</span>
+        <span class="sb-val" id="sb-fps">IDLE · 0% GPU</span>
+      </div>
+    </footer>
+
+    <!-- DRAG & DROP OVERLAY -->
+    <div id="drop-overlay">
+      <div class="drop-box" data-i18n="dropHint">Пусни PNG / JPG / WEBP за жива M37 3D релефна синтеза</div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+  </div>
+
+  <script type="module" src="./studio/app.js"></script>
+</body>
+</html>

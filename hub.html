@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETERNA M37 · 3D SOVEREIGN STUDIO // PARALLEL REALITY 4-BOOK ASSET HUB</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304060b'/%3E%3Cpolygon points='16,3 29,27 3,27' fill='none' stroke='%2300f3ff' stroke-width='2.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-0: #04060b;
+      --bg-1: #090e1a;
+      --bg-2: #0f1728;
+      --border: rgba(0, 243, 255, 0.22);
+      --border-hi: rgba(0, 243, 255, 0.65);
+      --cyan: #00f3ff;
+      --gold: #f5c451;
+      --crimson: #ff1e56;
+      --emerald: #00e676;
+      --text: #e6eefc;
+      --muted: #8295b5;
+      --mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+      --sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 243, 255, 0.10), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(255, 30, 86, 0.08), transparent 60%),
+        var(--bg-0);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 28px 28px 64px;
+    }
+
+    /* HEADER */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding: 26px 30px;
+      background: linear-gradient(135deg, rgba(9, 14, 26, 0.94), rgba(15, 23, 40, 0.88));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(0, 243, 255, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pill-live {
+      background: var(--crimson);
+      color: #fff;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .pill-ok {
+      background: rgba(0, 230, 118, 0.14);
+      border: 1px solid rgba(0, 230, 118, 0.5);
+      color: var(--emerald);
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 22px rgba(0, 243, 255, 0.25);
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      background: rgba(4, 6, 11, 0.75);
+      border: 1px solid rgba(0, 243, 255, 0.18);
+      padding: 10px 14px;
+      font-family: var(--mono);
+    }
+
+    .stat-k {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-v {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+
+    .stat-v.gold { color: var(--gold); }
+    .stat-v.ok { color: var(--emerald); }
+
+    /* TOOLBAR */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding: 12px 18px;
+      background: rgba(9, 14, 26, 0.85);
+      border: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: rgba(0, 243, 255, 0.06);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .filter-btn.active {
+      background: var(--cyan);
+      color: #03060c;
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.45);
+    }
+
+    .toolbar-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* BOOK PAIRS */
+    .books-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .book-row {
+      background: rgba(9, 14, 26, 0.86);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .book-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.14);
+    }
+
+    .vol-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .book-row-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fff;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pair-grid.single-col {
+      grid-template-columns: minmax(0, 760px);
+    }
+
+    /* EDITION CARD */
+    .card {
+      background: linear-gradient(180deg, rgba(15, 23, 40, 0.92), rgba(6, 10, 18, 0.96));
+      border: 1px solid rgba(0, 243, 255, 0.22);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      padding: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hi);
+      box-shadow: 0 12px 38px rgba(0, 243, 255, 0.10);
+    }
+
+    .card.hidden { display: none; }
+
+    .preview-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .thumb-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #020409;
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lang-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(4, 6, 11, 0.88);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      letter-spacing: 1.2px;
+    }
+
+    .lang-badge.en {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .map-label {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(4, 6, 11, 0.85);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 9px;
+      padding: 2px 6px;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .map-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .map-tab {
+      background: rgba(0, 243, 255, 0.05);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 5px 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .map-tab.active, .map-tab:hover {
+      background: rgba(0, 243, 255, 0.2);
+      color: #fff;
+      border-color: var(--cyan);
+    }
+
+    .meta-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .card-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--cyan);
+      margin-top: 3px;
+      letter-spacing: 0.8px;
+    }
+
+    .res-line {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .res-line span strong { color: var(--emerald); }
+
+    .asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .asset-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .asset-table td.kind {
+      color: var(--muted);
+      font-weight: 700;
+      width: 96px;
+    }
+
+    .asset-table td.size {
+      color: var(--text);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .asset-table td.act {
+      text-align: right;
+      width: 66px;
+    }
+
+    .asset-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 10px;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      padding: 1px 6px;
+      display: inline-block;
+    }
+
+    .asset-link:hover {
+      background: var(--cyan);
+      color: #03060c;
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .launch-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #f5c451, #ffd97a);
+      color: #090602;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 11px 14px;
+      border: 1px solid #ffe7a3;
+      box-shadow: 0 0 22px rgba(245, 196, 81, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .launch-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(245, 196, 81, 0.55);
+    }
+
+    .legacy-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: rgba(0, 243, 255, 0.06);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 10px 10px;
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .legacy-cta:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(0, 243, 255, 0.14);
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1180px) {
+      .pair-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .card { grid-template-columns: 1fr; }
+      .telemetry { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">
+          <span>AETERNA MODULE 37 · 3D SOVEREIGN STUDIO v3.0</span>
+          <span class="pill-live">RUST AVX-512 / RAYON</span>
+          <span class="pill-ok">GLB MAGIC 0x46546C67 · 8/8 VERIFIED</span>
+        </div>
+        <h1>PARALLEL REALITY · 4-BOOK 3D STUDIO ASSET HUB</h1>
+        <div class="hero-sub">
+          ARCHITECT: DIMITAR STAVREV PRODROMOV · DEPTH / NORMAL / AO / STANFORD PLY / WAVEFRONT OBJ / GLTF 2.0 GLB / 100K-PARTICLE WEBGL2 SHOWCASES
+        </div>
+      </div>
+      <div class="telemetry">
+        <div class="stat">
+          <div class="stat-k">3D PACKS</div>
+          <div class="stat-v">8 (4 BG + 4 EN)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">TOTAL FILES</div>
+          <div class="stat-v gold">32 PBR MAPS</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">TOTAL VOLUME</div>
+          <div class="stat-v">45 MB WEB</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">GLTF 2.0 CHECK</div>
+          <div class="stat-v ok">8 / 8 PASS</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Studio Filters">
+      <div class="btn-group">
+        <button class="filter-btn active" data-lang="all" type="button">ALL EDITIONS (8)</button>
+        <button class="filter-btn" data-lang="bg" type="button">BULGARIAN · BG (4)</button>
+        <button class="filter-btn" data-lang="en" type="button">ENGLISH · EN (4)</button>
+      </div>
+      <div class="btn-group">
+        <button class="filter-btn" data-global-map="cover" type="button">THUMB: COVER</button>
+        <button class="filter-btn active" data-global-map="normal" type="button">THUMB: NORMAL MAP</button>
+        <button class="filter-btn" data-global-map="depth" type="button">THUMB: DEPTH MAP</button>
+        <button class="filter-btn" data-global-map="ao" type="button">THUMB: AO MAP</button>
+      </div>
+      <div class="toolbar-note">PRO v4.0 ZERO-PARTICLE SCULPT STUDIO · PBR · GLB / OBJ / STL / 4K / 60FPS VIDEO</div>
+      <a class="launch-cta" href="index.html?book=01_book1_chaos_bg" style="padding:8px 14px; font-size:11px;">
+        OPEN 3D SCULPT STUDIO PRO v4.0 →
+      </a>
+    </section>
+
+    <section class="books-stack" id="books-root"></section>
+
+    <footer class="footer">
+      <div>AETERNA-MILLENNIUM-SINGULARITY // 37_AETERNA_3D_SOVEREIGN_STUDIO // PARALLELREALITYBOOK.COM</div>
+      <div>SYNTHESIS TIME: 35.87s · ENTROPY: 0.0000 · LICENSE: CC BY-NC-ND 4.0 + PSRL v2.0</div>
+    </footer>
+  </main>
+
+  <script>
+    const BOOKS = [
+      {
+        vol: "VOLUME I · BOOK 1",
+        heading: "АРХИТЕКТИ НА ХАОСА / ARCHITECTS OF CHAOS",
+        editions: [
+          {
+            lang: "bg",
+            slug: "01_book1_chaos_bg",
+            coverExt: "png",
+            title: "АРХИТЕКТИ НА ХАОСА · ТОМ I",
+            sub: "ПАРАЛЕЛНА РЕАЛНОСТ · PARALLELREALITYBOOK.COM",
+            res: "1200×1684 (Lanczos-3 from 300 DPI)",
+            verts: "505,200 verts · 1,007,518 faces",
+            sizes: { glb: "26.95 MB", obj: "95.29 MB", ply: "25.72 MB", depth: "0.66 MB", normal: "2.63 MB", ao: "0.30 MB", html: "8.19 MB" }
+          },
+          {
+            lang: "en",
+            slug: "01_book1_chaos_en",
+            coverExt: "jpg",
+            title: "ARCHITECTS OF CHAOS · VOL I",
+            sub: "PARALLEL REALITY · PARALLELREALITYBOOK.COM",
+            res: "1200×1600 (Native Master)",
+            verts: "480,000 verts · 957,202 faces",
+            sizes: { glb: "25.60 MB", obj: "90.46 MB", ply: "24.44 MB", depth: "0.60 MB", normal: "2.40 MB", ao: "0.27 MB", html: "7.63 MB" }
+          }
+        ]
+      },
+      {
+        vol: "PREQUEL & FREE ENTRY · CHRONICLES",
+        heading: "ХРОНИКИ: АВТОФАГИЯ НА ХАОСА / CHRONICLES: AUTOPHAGY OF CHAOS",
+        editions: [
+          {
+            lang: "bg",
+            slug: "02_chronicles_bg",
+            coverExt: "jpg",
+            title: "ХРОНИКИ: АВТОФАГИЯ НА ХАОСА",
+            sub: "ПАРАЛЕЛНА РЕАЛНОСТ · БЕЗПЛАТЕН ВХОД",
+            res: "1200×1600 (Native Master)",
+            verts: "480,000 verts · 957,202 faces",
+            sizes: { glb: "25.60 MB", obj: "90.44 MB", ply: "24.83 MB", depth: "0.65 MB", normal: "2.67 MB", ao: "0.28 MB", html: "8.85 MB" }
+          },
+          {
+            lang: "en",
+            slug: "02_chronicles_en",
+            coverExt: "jpg",
+            title: "CHRONICLES: AUTOPHAGY OF CHAOS",
+            sub: "PARALLEL REALITY · FREE ENTRY",
+            res: "1200×1600 (Native Master)",
+            verts: "480,000 verts · 957,202 faces",
+            sizes: { glb: "25.60 MB", obj: "90.46 MB", ply: "24.68 MB", depth: "0.62 MB", normal: "2.57 MB", ao: "0.26 MB", html: "8.23 MB" }
+          }
+        ]
+      },
+      {
+        vol: "VOLUME II · BOOK 2 (2027)",
+        heading: "СИНГУЛЯРНОСТ / SINGULARITY",
+        editions: [
+          {
+            lang: "bg",
+            slug: "03_book2_singularity_bg",
+            coverExt: "jpg",
+            title: "СИНГУЛЯРНОСТ · ТОМ II (2027)",
+            sub: "АРХИТЕКТИ НА РЕАЛНОСТТА · PARALLELREALITYBOOK.COM",
+            res: "1500×2000 (Native Master)",
+            verts: "750,000 verts · 1,496,502 faces",
+            sizes: { glb: "40.02 MB", obj: "142.41 MB", ply: "38.29 MB", depth: "1.01 MB", normal: "4.07 MB", ao: "0.50 MB", html: "13.04 MB" }
+          },
+          {
+            lang: "en",
+            slug: "03_book2_singularity_en",
+            coverExt: "jpg",
+            title: "SINGULARITY · VOL II (2027)",
+            sub: "ARCHITECTS OF REALITY · PARALLELREALITYBOOK.COM",
+            res: "1500×2000 (Native Master)",
+            verts: "750,000 verts · 1,496,502 faces",
+            sizes: { glb: "40.02 MB", obj: "142.43 MB", ply: "38.26 MB", depth: "0.99 MB", normal: "4.01 MB", ao: "0.49 MB", html: "12.84 MB" }
+          }
+        ]
+      },
+      {
+        vol: "VOLUME III · BOOK 3",
+        heading: "КВАНТОВО РАЗПЛИТАНЕ / QUANTUM DISENTANGLEMENT",
+        editions: [
+          {
+            lang: "bg",
+            slug: "04_book3_disentanglement_bg",
+            coverExt: "png",
+            title: "КВАНТОВО РАЗПЛИТАНЕ · ТОМ III",
+            sub: "ПРЕСТЪПНА СИМБИОЗА · 15 ДЪРЖАВНИ РАДАРА",
+            res: "1200×1800 (Lanczos-3 from 1664×2496)",
+            verts: "540,000 verts · 1,077,002 faces",
+            sizes: { glb: "28.81 MB", obj: "102.02 MB", ply: "28.04 MB", depth: "0.64 MB", normal: "2.66 MB", ao: "0.31 MB", html: "8.87 MB" }
+          },
+          {
+            lang: "en",
+            slug: "04_book3_disentanglement_en",
+            coverExt: "png",
+            title: "QUANTUM DISENTANGLEMENT · VOL III",
+            sub: "CRIMINAL SYMBIOSIS · 15 STATE RADARS",
+            res: "1200×1800 (Lanczos-3 from 1664×2496)",
+            verts: "540,000 verts · 1,077,002 faces",
+            sizes: { glb: "28.81 MB", obj: "102.01 MB", ply: "27.99 MB", depth: "0.63 MB", normal: "2.65 MB", ao: "0.29 MB", html: "8.89 MB" }
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("books-root");
+
+    function getMapSrc(ed, mapKey) {
+      if (mapKey === "cover") return `${ed.slug}/${ed.slug}.${ed.coverExt}`;
+      return `${ed.slug}/${ed.slug}_${mapKey}.png`;
+    }
+
+    function renderBooks() {
+      root.innerHTML = BOOKS.map((book) => `
+        <article class="book-row">
+          <div class="book-row-head">
+            <div>
+              <div class="vol-tag">${book.vol}</div>
+              <div class="book-row-title">${book.heading}</div>
+            </div>
+          </div>
+          <div class="pair-grid">
+            ${book.editions.map((ed) => `
+              <div class="card" data-lang="${ed.lang}" data-slug="${ed.slug}" data-ext="${ed.coverExt}">
+                <div class="preview-col">
+                  <div class="thumb-frame">
+                    <img class="preview-img" src="${getMapSrc(ed, "normal")}" alt="${ed.title} Normal Map" loading="eager">
+                    <span class="lang-badge ${ed.lang}">${ed.lang.toUpperCase()}</span>
+                    <span class="map-label">NORMAL</span>
+                  </div>
+                  <div class="map-tabs">
+                    <button class="map-tab" data-map="cover" type="button">COVER</button>
+                    <button class="map-tab active" data-map="normal" type="button">NORMAL</button>
+                    <button class="map-tab" data-map="depth" type="button">DEPTH</button>
+                    <button class="map-tab" data-map="ao" type="button">AO</button>
+                  </div>
+                </div>
+                <div class="meta-col">
+                  <div>
+                    <div class="card-title">${ed.title}</div>
+                    <div class="card-sub">${ed.sub}</div>
+                    <div class="res-line">
+                      <span>${ed.res}</span>
+                      <span>${ed.verts}</span>
+                      <span><strong>glTF 0x46546C67 ✓</strong></span>
+                    </div>
+                  </div>
+                  <table class="asset-table">
+                    <tr><td class="kind">LIVE 3D EXPORT</td><td class="size">GLB / OBJ / STL</td><td class="act"><a class="asset-link" href="index.html?book=${ed.slug}">SCULPT</a></td></tr>
+                    <tr><td class="kind">DEPTH MAP</td><td class="size">${ed.sizes.depth}</td><td class="act"><a class="asset-link" href="${ed.slug}/${ed.slug}_depth.png" target="_blank">PNG</a></td></tr>
+                    <tr><td class="kind">NORMAL MAP</td><td class="size">${ed.sizes.normal}</td><td class="act"><a class="asset-link" href="${ed.slug}/${ed.slug}_normal.png" target="_blank">PNG</a></td></tr>
+                    <tr><td class="kind">AMBIENT OCCL</td><td class="size">${ed.sizes.ao}</td><td class="act"><a class="asset-link" href="${ed.slug}/${ed.slug}_ao.png" target="_blank">PNG</a></td></tr>
+                  </table>
+                  <div class="cta-row">
+                    <a class="launch-cta" href="index.html?book=${ed.slug}">
+                      OPEN IN 3D SCULPT STUDIO PRO →
+                    </a>
+                    
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setCardMap(card, mapKey) {
+      const slug = card.dataset.slug;
+      const ext = card.dataset.ext;
+      const img = card.querySelector(".preview-img");
+      const label = card.querySelector(".map-label");
+      img.src = mapKey === "cover" ? `${slug}/${slug}.${ext}` : `${slug}/${slug}_${mapKey}.png`;
+      label.textContent = mapKey.toUpperCase();
+      card.querySelectorAll(".map-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.map === mapKey);
+      });
+    }
+
+    renderBooks();
+
+    root.addEventListener("click", (ev) => {
+      const tab = ev.target.closest(".map-tab");
+      if (!tab) return;
+      const card = tab.closest(".card");
+      setCardMap(card, tab.dataset.map);
+    });
+
+    document.querySelectorAll(".filter-btn[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll(".filter-btn[data-lang]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".card").forEach((c) => {
+          c.classList.toggle("hidden", lang !== "all" && c.dataset.lang !== lang);
+        });
+        document.querySelectorAll(".pair-grid").forEach((g) => {
+          g.classList.toggle("single-col", lang !== "all");
+        });
+      });
+    });
+
+    document.querySelectorAll(".filter-btn[data-global-map]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mapKey = btn.dataset.globalMap;
+        document.querySelectorAll(".filter-btn[data-global-map]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".card").forEach((c) => setCardMap(c, mapKey));
+      });
+    });
+  </script>
+</body>
+</html>

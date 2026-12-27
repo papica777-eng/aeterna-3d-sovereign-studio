@@ -220,7 +220,21 @@ export const I18N = {
     lblLogoText: "3D Органично лого (CUDA)",
     btnRunM37: "M37 AVX-512 Нативен преизчислител",
     nativeOfflineHint: "100% WebGL2 скулпт, PBR, 4K PNG, 60 FPS WebM и GLB/OBJ/STL експорт работят директно в браузъра с 0% GPU в покой. За локален RTX 4050 CUDA батч-рендър стартирай Rust демона:",
-    btnCopyLocalCmd: "Копирай Rust Daemon команда"
+    btnCopyLocalCmd: "Копирай Rust Daemon команда",
+    secFxTransforms: "⚡ 1-КЛИК ТРАНСФОРМАЦИИ",
+    btnFxReset: "ОРИГИНАЛ",
+    fxImax: "IMAX Кино",
+    fxRoyalGold: "24K Фолио",
+    fxMolten: "Магма Вени",
+    fxHolo: "Холограма",
+    fxMarble: "Мрамор",
+    fxChrome: "Течен Хром",
+    fxNeon: "Неон Контур",
+    fxPopout: "Ултра 3D",
+    boostGlow: "✨ HDR Блясък",
+    boostPrism: "🌈 Призма",
+    boostLacquer: "💎 Гланц Лак",
+    boostSharpen: "🔪 +Детайл"
   },
   en: {
     brandTitle: "AETERNA 3D STUDIO PRO",
@@ -332,6 +346,20 @@ export const I18N = {
     lblLogoText: "3D Organic Logo (CUDA)",
     btnRunM37: "M37 AVX-512 Native Reprocess",
     nativeOfflineHint: "100% WebGL2 sculpt, PBR, 4K PNG, 60 FPS WebM & GLB/OBJ/STL exports run locally in-browser at 0% idle GPU. For RTX 4050 CUDA batch reels, run the local Rust daemon:",
-    btnCopyLocalCmd: "Copy Rust Daemon Command"
+    btnCopyLocalCmd: "Copy Rust Daemon Command",
+    secFxTransforms: "⚡ 1-CLICK TRANSFORMS",
+    btnFxReset: "ORIGINAL",
+    fxImax: "IMAX Cinema",
+    fxRoyalGold: "24K Gold Foil",
+    fxMolten: "Molten Veins",
+    fxHolo: "Quantum Holo",
+    fxMarble: "Marble Relic",
+    fxChrome: "Liquid Chrome",
+    fxNeon: "Neon Edge",
+    fxPopout: "Ultra 3D Pop",
+    boostGlow: "✨ HDR Glow",
+    boostPrism: "🌈 Prism Foil",
+    boostLacquer: "💎 Wet Lacquer",
+    boostSharpen: "🔪 +Micro Detail"
   }
 };

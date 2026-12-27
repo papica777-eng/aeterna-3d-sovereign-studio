@@ -226,8 +226,32 @@
       </section>
     </aside>
 
-    <!-- RIGHT DOCK: SHADER/PBR, LIGHTING, CAMERA & EXPORTS -->
+    <!-- RIGHT DOCK: 1-CLICK FX, SHADER/PBR, LIGHTING, CAMERA & EXPORTS -->
     <aside class="dock dock-right">
+      <section class="panel-sec fx-hero-sec">
+        <div class="sec-head gold">
+          <span data-i18n="secFxTransforms">⚡ 1-КЛИК ТРАНСФОРМАЦИИ</span>
+          <button id="btn-fx-reset" class="mini-reset-btn" type="button" data-i18n="btnFxReset">ОРИГИНАЛ</button>
+        </div>
+        <div class="fx-grid">
+          <button class="fx-btn fx-gold" data-fx-preset="imax_master" type="button"><span class="fx-ico">🎬</span><span data-i18n="fxImax">IMAX Кино</span></button>
+          <button class="fx-btn fx-gold" data-fx-preset="royal_gold" type="button"><span class="fx-ico">👑</span><span data-i18n="fxRoyalGold">24K Фолио</span></button>
+          <button class="fx-btn fx-crimson" data-fx-preset="molten_core" type="button"><span class="fx-ico">🔥</span><span data-i18n="fxMolten">Магма Вени</span></button>
+          <button class="fx-btn fx-cyan" data-fx-preset="quantum_holo" type="button"><span class="fx-ico">🌈</span><span data-i18n="fxHolo">Холограма</span></button>
+          <button class="fx-btn" data-fx-preset="marble_relic" type="button"><span class="fx-ico">🏛</span><span data-i18n="fxMarble">Мрамор</span></button>
+          <button class="fx-btn fx-cyan" data-fx-preset="liquid_chrome" type="button"><span class="fx-ico">🖤</span><span data-i18n="fxChrome">Течен Хром</span></button>
+          <button class="fx-btn fx-cyan" data-fx-preset="singularity_neon" type="button"><span class="fx-ico">🌌</span><span data-i18n="fxNeon">Неон Контур</span></button>
+          <button class="fx-btn fx-gold" data-fx-preset="ultra_popout" type="button"><span class="fx-ico">✨</span><span data-i18n="fxPopout">Ултра 3D</span></button>
+        </div>
+
+        <div class="fx-boost-row">
+          <button class="boost-pill" data-fx-boost="cinemaGlow" type="button" data-i18n="boostGlow">✨ HDR Блясък</button>
+          <button class="boost-pill" data-fx-boost="prismFoil" type="button" data-i18n="boostPrism">🌈 Призма</button>
+          <button class="boost-pill" data-fx-boost="wetLacquer" type="button" data-i18n="boostLacquer">💎 Гланц Лак</button>
+          <button id="btn-fx-sharpen" class="boost-pill sharpen" type="button" data-i18n="boostSharpen">🔪 +Детайл</button>
+        </div>
+      </section>
+
       <section class="panel-sec">
         <div class="sec-head" data-i18n="secViewport">ШЕЙДЪР И МАТЕРИАЛИ (PBR)</div>
         <div class="ctrl-row">

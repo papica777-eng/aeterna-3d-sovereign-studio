@@ -834,3 +834,124 @@ input[type="color"] {
   color: var(--gold);
   flex-shrink: 0;
 }
+
+/* 1-CLICK CINEMA FX & VISUAL TRANSFORMATIONS */
+.fx-hero-sec {
+  background: linear-gradient(180deg, rgba(245, 196, 81, 0.06), rgba(0, 229, 255, 0.02));
+}
+
+.mini-reset-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.mini-reset-btn:hover {
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.fx-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 6px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fx-btn:hover {
+  border-color: var(--cyan);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.fx-btn.fx-gold:hover { border-color: var(--gold); }
+.fx-btn.fx-crimson:hover { border-color: var(--crimson); }
+
+.fx-btn.active {
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.28), rgba(0, 229, 255, 0.14));
+  border-color: var(--gold);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(245, 196, 81, 0.3), inset 0 0 0 1px rgba(245, 196, 81, 0.35);
+}
+
+.fx-btn.fx-crimson.active {
+  background: linear-gradient(135deg, rgba(255, 56, 100, 0.34), rgba(255, 145, 0, 0.18));
+  border-color: var(--crimson);
+  box-shadow: 0 0 14px rgba(255, 56, 100, 0.35);
+}
+
+.fx-btn.fx-cyan.active {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.28), rgba(0, 120, 255, 0.14));
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.32);
+}
+
+.fx-ico {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.fx-boost-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.boost-pill {
+  background: rgba(10, 15, 26, 0.9);
+  border: 1px solid rgba(148, 178, 224, 0.2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 5px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  text-align: center;
+}
+
+.boost-pill:hover {
+  color: #fff;
+  border-color: var(--cyan);
+}
+
+.boost-pill.active {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+}
+
+.boost-pill.sharpen:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-dim);
+}

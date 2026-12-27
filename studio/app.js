@@ -7,6 +7,7 @@ import { BOOK_CATALOG, I18N } from './i18n.js';
 import { loadBookPackMaps, synthesizeCustomImageMaps } from './image_maps.js';
 import { SculptReliefEngine } from './sculpt_engine.js';
 import { NativeArsenalBridge } from './native_bridge.js';
+import { CinemaFXController } from './fx_transforms.js';
 import {
   buildSculptedGLB,
   buildSculptedOBJ,
@@ -138,6 +139,7 @@ class StudioApp {
       this._onRecordFinished(bytes);
     });
     this.nativeBridge = new NativeArsenalBridge(this);
+    this.fx = new CinemaFXController(this);
 
     this._populateBookSelect();
     this._bindUI();
@@ -371,6 +373,7 @@ class StudioApp {
       window.history.replaceState({}, '', u.toString());
 
       this.engine.updatePBR(this.engine.pbrParams);
+      this.fx.onBookLoaded();
       this._refreshStats();
       this.ready = true;
       this.requestRender(6);
@@ -398,6 +401,7 @@ class StudioApp {
       });
       this.currentSlug = maps.slug;
       this.engine.updatePBR(this.engine.pbrParams);
+      this.fx.onBookLoaded();
       this._refreshStats();
       this.ready = true;
       this.requestRender(6);
@@ -537,6 +541,32 @@ class StudioApp {
     this._bindRange('sl-ao-int', (v) => {
       this.engine.params.aoIntensity = v;
       this.engine.updatePBR({});
+    });
+
+    // 1-Click Cinema Transformations & Optical Boosters
+    document.querySelectorAll('[data-fx-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.fxPreset;
+        this.fx.applyPreset(id);
+        this._toast(`FX: ${btn.textContent.trim()}`);
+      });
+    });
+
+    document.querySelectorAll('[data-fx-boost]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.fxBoost;
+        this.fx.toggleBooster(key);
+        this._toast(`${btn.textContent.trim()}: ${this.fx.boosters[key] ? 'ON' : 'OFF'}`);
+      });
+    });
+
+    document.getElementById('btn-fx-sharpen')?.addEventListener('click', () => {
+      this.fx.applyMicroSharpenBoost();
+      this._toast('Micro-Detail Relief Boost Applied (Ctrl+Z to undo)');
+    });
+
+    document.getElementById('btn-fx-reset')?.addEventListener('click', () => {
+      this.fx.resetAll(false);
     });
 
     // Viewport & PBR controls
@@ -969,6 +999,10 @@ class StudioApp {
       },
       get idleGpuSleeping() { return app.rafId === null; },
       get nativeOnline() { return app.nativeBridge.online; },
+      applyFxPreset: (id) => app.fx.applyPreset(id),
+      toggleFxBooster: (k) => app.fx.toggleBooster(k),
+      applyMicroSharpen: () => app.fx.applyMicroSharpenBoost(),
+      resetFx: () => app.fx.resetAll(true),
       runSelfTest: () => {
         const eng = app.engine;
         const st = eng.getStats();
